@@ -21,7 +21,7 @@ Status: NOT STARTED <!-- NOT STARTED · IN PROGRESS · DONE (date, commit) -->
 ## Design for this phase
 
 <!-- Only what is specific to this phase: rules, tables, algorithms, screens.
-     Decisions and contracts shared by several phases stay in the umbrella (sections 14 and 15);
+     Decisions and contracts shared by several phases stay in the umbrella (sections 15 and 16);
      refer to them by number. Delete this section if the umbrella says it all. -->
 
 ## Steps

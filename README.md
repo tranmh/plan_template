@@ -33,22 +33,24 @@ session.
 
 ## The structure in short
 
-- **Header:** status, date, owner, approver, size, base commit, related plans.
+- **Header:** status, date, owner, approver, reviewers, size, base commit, links, template version.
 - **Part I, Management:** summary · context and problem · goals and non-goals · decisions of record ·
-  assumptions and constraints · stakeholders · delivery plan · effort, timeline and cost · risks · open
-  questions · rollout and rollback.
-- **Part II, Technical:** verified facts and reuse · architecture · design decisions · interfaces · data model
-  and migration impact · quality attributes · project invariants · work breakdown · tests and acceptance ·
-  execution instructions.
-- **Part III, Record:** amendments · outcome.
+  assumptions, dependencies and constraints · stakeholders and users · delivery plan · effort, timeline and
+  cost · risks · open questions · rollout and rollback.
+- **Part II, Technical:** functional requirements (user stories and scenarios) · verified facts and reuse ·
+  architecture, as-is and to-be · design decisions · interfaces · data model and migration impact · quality
+  attributes with security scoping · project invariants · work breakdown · tests and acceptance · execution
+  instructions.
+- **Part III, Record:** change history · amendments · outcome.
 
-Twelve sections are core. The others carry a condition and are left out when it does not hold.
+Thirteen of the 25 sections are core. The others carry a condition and are left out when it does not hold.
+The template is at version 2.0; a plan records the version it was made from in its header.
 
 ## Adapt it to a project
 
 - Keep the project's own filename scheme if it has one.
 - Put the project's standing rules (for example "state the migration impact", "cover all tournament types")
-  in the project's `CLAUDE.md`. Section 18 of the template picks them up from there.
+  in the project's `CLAUDE.md`. Section 19 of the template picks them up from there.
 - If a project needs a section in every plan, add it to that project's copy of the template, not here.
 
 ## Where it comes from
@@ -58,3 +60,8 @@ plan files surveyed in November 2026). It keeps what those plans do well and add
 architect needs and the plans rarely had: a metadata header, goals with criteria, named non-goals, owners,
 effort and dates, and a fixed place for the outcome. `GUIDE.md` section 9 maps every aspect found in the
 survey to a section.
+
+Version 2.0 adds the parts of a requirements specification as used for industrial software: functional
+requirements with user stories and given/when/then scenarios, user characteristics, dependencies and impact
+areas, a security scoping with traceable security requirements, more quality attributes, and a change
+history.

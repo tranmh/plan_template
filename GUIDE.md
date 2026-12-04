@@ -9,6 +9,12 @@ in the survey). Quoted examples name their source file, so they can be opened wh
 available; the guide reads without them. Examples from customer projects are paraphrased and
 carry no names.
 
+Version 2.0 of the template adds the parts of a requirements specification as it is used for industrial
+software: functional requirements with user stories and scenarios, user characteristics, dependencies, impact
+areas, a security scoping with traceable security requirements, and a wider list of quality attributes. The
+surveyed plans had none of these as a section of their own, so the examples for them are written for this
+guide and name no source.
+
 Contents: 1 How to use · 2 Size · 3 Section by section · 4 Writing rules · 5 Lifecycle · 6 Review checklists ·
 7 Notes for agents · 8 Anti-patterns · 9 Coverage
 
@@ -42,7 +48,7 @@ Part I should fit two pages for S and M plans and four for L; the example's Part
 | People | one | one or two, one team | several, or several teams |
 | Phases | one or two | three to six | more than six, or several streams |
 | Length | 150 to 300 lines | 150 to 350 lines | umbrella 250 to 500 lines, plus one file of 60 to 150 lines per phase |
-| Sections beyond the core | only those triggered | 8, usually 13, 15 or 16 | all; 6, 8, 11 and 21 are expected |
+| Sections beyond the core | only those triggered | 8, usually 12, 14, 16 or 17 | all; 6, 8, 11, 12 and 22 are expected |
 
 Reference plans of each size:
 
@@ -55,7 +61,7 @@ Reference plans of each size:
 **Splitting an L plan.** The plan becomes an umbrella file and one file per phase.
 
 - The **umbrella** is `PLAN-TEMPLATE.md` with everything that concerns the whole system: the header, Part I,
-  sections 12 to 18, section 20 (acceptance of the whole), section 21, Part III and the glossary. Its section 19
+  sections 12 to 19, section 21 (acceptance of the whole), section 22, Part III and the glossary. Its section 20
   shrinks to a table of the phase files with their status.
 - Each **phase file** is a copy of `PHASE-TEMPLATE.md`, saved as `docs/plans/<topic>/phase-<n>-<name>.md`,
   where `<n>` is the phase number from section 7 (M3 → `phase-3`). It holds what is specific to the phase:
@@ -66,18 +72,19 @@ Reference plans of each size:
   plan; a phase names the V numbers it makes pass.
 - Decisions and contracts shared by several phases stay in the umbrella. A phase refers to them by number.
 
-**New systems.** When there is no repository yet: `Base` is "none: new system"; section 12 records what was
+**New systems.** When there is no repository yet: `Base` is "none: new system"; section 13 records what was
 checked in the inputs and surroundings (other systems, existing data, the platform), each fact with its
-source; section 18 is "n/a: no project rules yet", and writing them becomes a step of the first phase; key
-files are named as modules until the phase that fixes the layout. The conditions "if … changes" read as "if …
+source; section 14 has no as-is block; section 19 is "n/a: no project rules yet", and writing them becomes a
+step of the first phase; key files are named as modules until the phase that fixes the layout. The conditions "if … changes" read as "if …
 changes or is new". Save the plan where the person says; by default in the new project's `docs/plans/`.
 
 When in doubt between two sizes, take the smaller one and add the sections whose conditions hold.
 
-**Keeping an S plan small.** The delivery plan (section 7) is one row; the steps and files are in section 19
-only. Rollback is one line under the risks unless section 11 is triggered. Part III is the single line
-"Nothing recorded yet." until there is something to record. The glossary lists only terms from outside the
-plan. Section 18 lists the rules that this change could break, not every rule of the project.
+**Keeping an S plan small.** The delivery plan (section 7) is one row; the steps and files are in section 20
+only. Rollback is one line under the risks unless section 11 is triggered. Part III is the change history
+with its first row and the line "Nothing recorded yet." until there is something to record. The glossary
+lists only terms from outside the plan. Section 19 lists the rules that this change could break, not every
+rule of the project. If section 12 is triggered, one feature with two or three scenarios is usual.
 
 ---
 
@@ -88,12 +95,20 @@ Each entry says what the section is for, how to fill it, and shows a good and a 
 ### Header
 
 The status line is the first thing a reader checks, and the first thing that goes stale. Change it in the same
-commit that changes the state of the work. `Base` records the commit the facts in section 12 were checked
+commit that changes the state of the work. `Base` records the commit the facts in section 13 were checked
 against; without it nobody can tell whether "verified" still holds.
 
 - Owner is one person, the one who answers questions about the plan. Approver is the person whose "go" starts
   the work. For a one-person project both are the same name; write it twice.
-- Do not put a version number in the header. The date and the amendments (section 22) carry the history.
+- Reviewers are the people who must have looked at the plan before the approver says go, each with the date
+  of the review. The usual case is the security reviewer when the security trigger of section 18 holds.
+  Write "none" when nobody but the approver reviews.
+- Links name what the plan belongs to and rests on: the parent plan, the epic or ticket, the feature request,
+  the UX/UI specification, technical documentation, the risk register. A link is a path or an address, not a
+  title alone.
+- `Template version` is the version of the template the document was made from. It tells a later reader which
+  section numbers to expect. Do not give the document itself a version number: the date, the change history
+  (section 23) and the amendments (section 24) carry its history.
 - If you do not know the owner or the approver, write "not named (Q1)" and raise it in section 10. A plan
   without an approver cannot be approved, so that question blocks approval.
 
@@ -125,12 +140,13 @@ opening:
 
 > Weak: a description of the solution under the heading "Context".
 
-Keep code paths out of this section. They belong in section 12.
+Keep code paths out of this section. They belong in section 13.
 
 ### 3. Goals and non-goals
 
 A goal is a state that can be checked. Each goal gets one criterion and reappears in the acceptance checklist
-(section 20).
+(section 21). When section 12 is filled, the goals stay short: a goal says what is achieved, the features of
+section 12 say how the user gets it, and each feature names the goals it covers.
 
 > Good: "G2. An arbiter can start round 1 without ratings in one step. Criterion: one click and one
 > confirmation from the round-1 button produce a regular Swiss round 1 with at most one bye."
@@ -164,35 +180,62 @@ If nobody has decided anything beyond the request itself, one row that records t
 > Weak: confirmed decisions and the author's own proposals in one list. If something is a proposal, put it in
 > section 5 as an assumption or in section 10 as an open question until it is confirmed.
 
-### 5. Assumptions and constraints
+### 5. Assumptions, dependencies and constraints
 
-Three lists that are often mixed up:
+Five lists that are often mixed up:
 
 - **Assumption**: believed, not checked. Say what changes if it is false. Use an assumption when you can
   go on with a sensible default and a different answer would change details only. If a different answer would
   change the scope or the design, it is an open question (section 10), not an assumption. Never list the same
   point as both. The aura master plan heads this
   "Assumptions (change them at approval if wrong)", which tells the approver exactly what to look at.
-- **Constraint**: a limit on this work that you cannot move (the project's standing rules go to section 18). Deadline, hardware ("everything must run on this machine: 8 cores,
+- **Dependency**: something this work needs from outside itself: another system, another team's delivery,
+  a supplier, a licence, test data. Say what it is needed for, by when, and who owns it. A dependency whose
+  delivery is uncertain is also a risk (section 9); name it in both places and link them by number. Write
+  "None." when the work stands alone.
+- **Constraint**: a limit on this work that you cannot move (the project's standing rules go to section 19). Deadline, hardware ("everything must run on this machine: 8 cores,
   30 GB RAM, Docker, no root", agent-atlas platform plan), law, the repository's own hard rules.
+- **Impact area**: a system, module or team that this work changes or affects. It is written for the people
+  who own those areas, in their words, so they know to read on. The files are in section 20.
 - **What does not change**: the surfaces you promise to leave alone. This is what lets other teams stop
   reading.
+
+> Good (dependency): "DP1. The plant historian's export interface in version 4 or later, for reading the
+> hourly values; needed before M2 starts; owner: the historian team."
+
+> Weak: "Depends on other teams."
+
+> Good (impact areas): "The report service (new endpoint), the operator dashboard (one new tile), the support
+> team (a new error message they will be asked about)."
 
 > Good (`aqaa/docs/plans/2026-10-27-web-redesign-plan.md`, "What does not change"): "The hub API and the CLI:
 > the web keeps using the same endpoints … No Go change is part of this milestone."
 
-A customer-facing plan in the corpus adds a fourth list worth copying when results are presented to someone
+A customer-facing plan in the corpus adds one more list worth copying when results are presented to someone
 outside: rules the result must obey, such as "if the baseline wins a comparison, keep it and say so" and
 "limits are shown, not hidden".
 
-### 6. Stakeholders and roles
+### 6. Stakeholders, roles and users
 
-Include it when more than one team or a customer is involved. One row per person or group, with what they
-need from the work and how they hear about it. Keep roles to: decides, builds, reviews, uses, operates, pays.
+Include it when more than one team or a customer is involved, or when people use the result directly. One row
+per person or group, with what they need from the work and how they hear about it. Keep roles to: decides,
+builds, reviews, uses, operates, pays.
 
 Most plans in the corpus name only "the user". That is correct for a one-person project and a gap everywhere
 else: the make-or-buy plan in the corpus works only because it names who asked, who decides, by when, and who
 supplies the data.
+
+**User characteristics.** Keep the table when people use the result directly. One row per kind of user: how
+they use it, on which device, where and under which conditions, how many of them and when the load peaks. The
+design depends on these rows: the device decides the layout, the conditions decide what can be asked of the
+user, the volumes decide the capacity targets in section 18. A volume nobody has given you is "not known
+(Qn)", not a number.
+
+> Good: "Shift operator · acknowledges alarms and reads the hourly figures · wall panel and a tablet on the
+> floor · control room and plant floor, gloves, poor network on the floor · about 12 per site, three shifts,
+> peak at shift change."
+
+> Weak: "Users: all employees."
 
 ### 7. Delivery plan
 
@@ -283,7 +326,43 @@ each, and what is checked after each. Then the way back: how, how long, and what
 Say honestly what rollback does not restore. A security patch plan in the corpus adds a "Rollback caveat"
 after execution; write it before.
 
-### 12. Verified facts and reuse map
+### 12. Functional requirements
+
+Include it when the work delivers behaviour that a user sees. It is the place where the product owner and the
+implementer agree on what "works" means, feature by feature. A purely technical change (a refactoring, a
+migration with no visible effect) leaves the section out and relies on the goals and the acceptance checklist.
+
+One block per feature, numbered FR1, FR2, …:
+
+- **Tracker**: the link to the epic, story or ticket, so the plan and the tracker do not drift apart.
+- **Covers**: the goals of section 3 the feature serves. A feature that covers no goal is out of scope or the
+  goals are incomplete.
+- **Description** and **user story**: who wants what and why. The "so that" clause is the part that settles
+  later arguments about scope; do not leave it empty.
+- **Process flow**: the steps from start to end. A numbered list is enough for a straight flow; draw a diagram
+  when the flow branches.
+- **Prototype**: a link to the mock-up or the UX specification. The plan does not copy screens.
+- **Scenarios**: the acceptance criteria of the feature, as given, when, then. Each has an observable result.
+  Include the refusals and error cases that matter, not only the path where everything works.
+- **Quality requirements of this feature**: only what is specific to it. Whatever holds for the whole system
+  is in section 18; security requirements are referred to by their SR number.
+
+> Good: "FR2-S3 · Export refused without permission · Given a user without the 'export' permission, and a
+> report with data · When they call the export · Then the answer is 403 with the code `exportNotAllowed`, no
+> file is created, and the attempt appears in the audit log."
+
+> Weak: "Given the system works, when the user exports, then the export is correct."
+
+> Weak: a user story without scenarios. It says what is wanted and gives nobody a way to check it.
+
+Scenarios are requirements, not tests: they say what must be true, and section 21 says how it is shown. Every
+scenario is covered by an acceptance check or a named test there.
+
+Requirements come from the person who asked. If a user story or a scenario is missing and you cannot derive
+it from what you were given, ask; if nobody can be asked, it becomes an open question (section 10). A made-up
+scenario is worse than a missing one, because it looks agreed.
+
+### 13. Verified facts and reuse map
 
 The facts the design rests on, each with the place you checked it. This section is what separates a plan from
 a guess.
@@ -304,11 +383,19 @@ The reuse map lists what you take instead of build. The agent-atlas plan names t
 ("copied from `cp_amap_pci/docker-compose.yml:32-60`"). Reuse rows save more effort than any other part of
 the plan.
 
-### 13. Architecture overview
+### 14. Architecture overview
 
 Include it when more than one part that is deployed or owned separately (a service, an application, a
-library, a database) changes or is new. One sentence that states the idea, then one diagram. If you leave the
-section out, that sentence opens section 14.
+library, a database) changes or is new. One sentence that states the idea, then the two states. If you leave
+the section out, that sentence opens section 15.
+
+- **As-is**: the components and the workflow today, when an existing architecture or workflow changes. Draw
+  only the part that the work touches. It is the picture a reviewer compares against; without it "what
+  changes" cannot be checked. A new system has no as-is block.
+- **To-be**: the components and the path of a request or of the data afterwards, the workflow in steps, and
+  then three short lists: new, changed, unchanged.
+
+Use the same names and the same layout in both diagrams, so the difference is visible at a glance.
 
 > Good (`openpairing2/docs/plans/mcp-full-surface.md`): an ASCII diagram of the request path from the MCP
 > client through the proxy to the route handlers, followed by: "Single enforcement point: the REST layer. The
@@ -316,7 +403,7 @@ section out, that sentence opens section 14.
 
 That last sentence is the thesis. If you cannot write one, the design is probably several designs.
 
-### 14. Design decisions
+### 15. Design decisions
 
 The decisions the author took, numbered D1, D2, … Each states why, the trade-off accepted, and what was
 rejected. Reviewers argue with these blocks, so write them to be argued with.
@@ -333,7 +420,7 @@ rejected. Reviewers argue with these blocks, so write them to be argued with.
 "Deliberately not built" is for the feature everyone will ask about. Naming it with a reason saves the
 review round.
 
-### 15. Interfaces and contracts
+### 16. Interfaces and contracts
 
 The exact shape: paths, fields, types, status codes, error cases. Name the consumers. If others build against
 it in parallel, mark it frozen and say what must be updated when it changes.
@@ -344,7 +431,7 @@ it in parallel, mark it frozen and say what must be updated when it changes.
 > Good (`aqaa/docs/plans/2026-11-06-review-plan.md`): the Go types of the contract in full, so the backend and
 > the web milestone can run in parallel "against the fixture; the Go types are agreed above".
 
-### 16. Data model and migration impact
+### 17. Data model and migration impact
 
 Give the schema change in full. Then answer four questions about existing data. openpairing2 requires this of
 every migration and calls it the ritual:
@@ -355,22 +442,56 @@ every migration and calls it the ritual:
 
 Also state who may write what. The aura M1 plan lists which tables are insert-only for the runtime login.
 
-If the project has a rule that demands this answer, section 16 holds the answer and section 18 points to it.
+If the project has a rule that demands this answer, section 17 holds the answer and section 19 points to it.
 
-### 17. Quality attributes
+### 18. Quality attributes
 
 Keep a subsection when its trigger holds:
 
 | Subsection | Include when |
 |---|---|
-| Security and privacy | a new entry point, authentication or authorisation, credentials, personal data, or untrusted input (including text given to a model) |
-| Performance and capacity | a stated target, a hot path, large data, or constrained hardware |
+| Security and privacy | a new entry point, authentication or authorisation, credentials, personal data, or untrusted input (including text given to a model); always when the product falls under a security standard |
+| Performance, capacity and scalability | a stated target, a hot path, large data, constrained hardware, or a number of users, data or transactions that is expected to grow |
+| Availability and reliability | an uptime expectation, a failover or recovery requirement, or an operation that must not be lost or done twice when something fails |
+| Usability and accessibility | a new or changed user interface, an accessibility rule that applies, or users who work under hard conditions (section 6) |
 | Observability | a new service, job or background process, or anything that can fail without a person seeing it |
+| Maintainability | others will maintain or extend the result, or the work adds something that must be kept in step by hand |
+| Portability | more than one platform, browser, database or deployment target must be supported, now or as a stated intention |
 | Compliance, safety and licensing | regulated data, control of machinery or a process, a dependency or dataset whose licence restricts use, or contract terms |
 
 Write requirements with numbers and with the way they are checked. If a trigger holds but nobody has set a
 target, do not make one up: say that no target was given and add the question to section 10. If a reader
 would expect a subsection that you leave out, keep its heading with `n/a: <reason>`.
+
+**Security scoping.** The security subsection opens with a decision, taken or confirmed by the security
+reviewer, on how far the change reaches into the product's security assessment:
+
+| Level | Meaning |
+|---|---|
+| CREATE | There is no assessment yet, or the change is large enough to need a new one |
+| UPDATE | The existing assessment must be revised: the change alters what it describes |
+| INCREMENT | The existing assessment stands and gets an addition for this change |
+| NO IMPACT | Nothing security-relevant changes |
+
+Give the justification in one or two sentences, the reviewer and the date. Link the documents that belong to
+the level: the threat model, the risk assessment, the security requirements specification, and the assessment
+against a standard where one applies to the product (for industrial systems for example IEC 62443-4-2). Write
+"none" for a document that does not exist; do not leave the row out. With NO IMPACT the subsection ends after
+the justification, which is then the whole record. The author may propose a level; until the reviewer has
+confirmed it, the reviewer cell reads "not named (Qn)" or "proposed, not yet reviewed", and the question is in
+section 10.
+
+**Applicable security requirements.** One row per requirement that this work must meet, numbered SR1, SR2, …
+Each row says which features it applies to, what must be true, and which test shows it. The row is the trace
+from the requirement to the evidence; a row without a test case is not finished.
+
+> Good: "SR2 · Management functions need the 'manage' permission · FR1, FR3 · A user without the permission
+> gets 403 on every management call and the function is not shown to them · `permissions.spec.ts`, case
+> 'manage required'."
+
+> Weak: "SR1 · The system is secure · all · no vulnerabilities · security test."
+
+Other examples of requirements with a number and a check:
 
 > Good (`aqaa/docs/plans/2026-10-27-web-redesign-plan.md`): "text × surface ≥ 4.5:1; icons, control borders …
 > ≥ 3:1 … Phase 1's script checks exactly these pairs."
@@ -383,7 +504,7 @@ would expect a subsection that you leave out, keep its heading with `n/a: <reaso
 No plan in the corpus has a dedicated safety or compliance section, although some of the software controls
 industrial equipment. If the trigger holds, do not skip this subsection because earlier plans did.
 
-### 18. Project invariants
+### 19. Project invariants
 
 Every project has rules each change must satisfy. Read `CLAUDE.md`, `AGENTS.md` and the contribution guide and
 list each rule this change could break. For each: covered and how, or excluded and why.
@@ -394,7 +515,7 @@ list each rule this change could break. For each: covered and how, or excluded a
 Rules must come from a file in the repository. A rule that exists only in someone's memory, or in an agent's
 memory, is added to the repository first.
 
-### 19. Work breakdown
+### 20. Work breakdown
 
 One block per phase, with the same numbers as section 7. Steps, key files, and a `Verify:` line. The files
 tell the reviewer the blast radius; the verify line tells the implementer when to stop.
@@ -406,13 +527,14 @@ Name the files that must not be touched as well. The campaign plans carry a "Nev
 
 For S plans, section 7 is one row and this section holds the detail.
 
-### 20. Test strategy and acceptance
+### 21. Test strategy and acceptance
 
 Three parts.
 
 - **Tests by level**, and what each level proves.
 - **Acceptance checklist**: the definition of done. One row per check with a pass condition. Every goal from
-  section 3 is covered by at least one row.
+  section 3 is covered by at least one row. So is every scenario of section 12 and every security requirement
+  of section 18; the "Covers" column names them (G1, FR2-S3, SR2). One check may cover several.
 - **End-to-end procedure**: the steps a person runs to see it work.
 
 > Good (`aura/docs/plans/2026-11-21-m1-spec-gate-plan.md`, "Done when"): the commands that must pass, then
@@ -426,7 +548,7 @@ Three parts.
 
 A list of test commands is not acceptance. It shows that the tests pass, not that the goal is met.
 
-### 21. Execution instructions
+### 22. Execution instructions
 
 Include it when agents carry out the plan, or when it is not yet known who will. It holds what a fresh session needs and cannot derive from the
 code: the working mode, who does what, what to read first, what only a person can do, and when to stop and
@@ -438,7 +560,19 @@ ask.
 Human-only steps deserve a list of their own: credentials, code signing, purchases, production access.
 Flag the ones with a long lead time in section 9 as well.
 
-### 22. Amendments
+### 23. Change history
+
+The record of how the document changed on its way to approval: one row per change that a reader of an earlier
+version must know about, with the date and who made it. The first row is the first draft. Review rounds
+produce most rows ("scope reduced to two sites after review", "security level changed from INCREMENT to
+UPDATE"). Typing corrections get no row; the repository's history has them.
+
+The table stops at approval. From then on a change is an amendment (section 24), because it changes a
+contract and needs someone's agreement, not only a note.
+
+> Weak: "v0.3 · updated." What changed, and would I have to read the document again?
+
+### 24. Amendments
 
 After approval the plan is a contract. A change is added as a dated amendment that says what changed, why, and
 who agreed. The superseded text stays, struck through, with a pointer.
@@ -446,7 +580,7 @@ who agreed. The superseded text stays, struck through, with a pointer.
 > Good (`aura/docs/plans/2026-11-21-m1-spec-gate-plan.md`): "Two changes to the main plan", numbered, each
 > with its reason, at the top of the sub-plan.
 
-### 23. Outcome
+### 25. Outcome
 
 Written when the work closes. It is the as-built record and the most-read part of an old plan.
 
@@ -473,9 +607,11 @@ every derived number shows how it was derived; every assumed number is marked as
 2. **Numbers have units and a source.** Measured, derived, or assumed.
 3. **Facts are verified or labelled.** Anything not checked is an assumption and lives in section 5.
 4. **Number what others will refer to.** G for goals, D for design decisions, R for risks, Q for questions,
-   M for phases, V for acceptance checks, A for assumptions and for amendments by context.
+   M for phases, V for acceptance checks, F for verified facts, A for assumptions and for amendments by
+   context, DP for dependencies, FR for features with FR1-S1 for their scenarios, SR for security
+   requirements.
 5. **Part I uses the reader's words.** No file paths and no function names, except inside a quoted request.
-   The IDs the plan itself defines in Part I (G, M, R, Q, A) are fine; any other ID needs a glossary entry.
+   The IDs the plan itself defines in Part I (G, M, R, Q, A, DP) are fine; any other ID needs a glossary entry.
 6. **Part II is exact.** Paths, names, types, commands.
 7. **One fact, one place.** Other sections refer to it by number.
 8. **Tables for parallel items, prose for reasoning.** Do not put reasoning into table cells.
@@ -499,12 +635,15 @@ scheme; consistency within a project matters more.
 | `FOR REVIEW` | complete; checklists run and gaps reported; no question blocks approval; waiting for the approver | author |
 | `APPROVED (who, date)` | the contract; changes need an amendment | approver |
 | `IN PROGRESS` | work has started | owner |
-| `IMPLEMENTED (date)` | closed; section 23 is filled | owner |
+| `IMPLEMENTED (date)` | closed; section 25 is filled | owner |
 | `PARKED` | not being done now; the reason is in the header | approver |
 | `SUPERSEDED BY <file>` | replaced; kept for history | owner |
 
-Change the status in the same commit as the event. An `IMPLEMENTED` plan with an empty section 23 is not
+Change the status in the same commit as the event. An `IMPLEMENTED` plan with an empty section 25 is not
 closed.
+
+**Changes to the document.** Before approval: a row in the change history (section 23). After approval: an
+amendment (section 24).
 
 **Plan and code disagree.** After approval the code wins and the difference is recorded: small ones in
 `PROGRESS.md`, ones that change scope, dates or a decision as an amendment.
@@ -512,7 +651,7 @@ closed.
 **Progress.** A running log does not belong in the plan. Keep `docs/plans/PROGRESS.md` with one row per phase
 (`| Phase | Status | Commit | Notes |`) and a short "Deviations" list. It doubles as the index of the folder.
 
-**Close.** Fill section 23, set `IMPLEMENTED`, and move open follow-ups to wherever the project tracks work.
+**Close.** Fill section 25, set `IMPLEMENTED`, and move open follow-ups to wherever the project tracks work.
 
 ---
 
@@ -545,20 +684,30 @@ apply. Items that fail are reported to the approver with the plan; they do not b
 - [ ] For M and L: I know the cut order if time runs out.
 - [ ] Each risk has an early signal and an owner. I know which risks come back to me as decisions.
 - [ ] Each open question has an owner and a date or event it is needed by.
+- [ ] Each dependency says what is needed, by when, and who owns it; the uncertain ones are also risks.
+- [ ] The owners of every impact area would recognise their area in the list.
+- [ ] If people use the result: each kind of user has a row, and no volume is a made-up number.
+- [ ] Every feature has a user story with a "so that", covers a goal, and has scenarios I could have
+      demonstrated, including the refusals that matter.
 - [ ] If this reaches users: I know who is told, when, and how we get back.
 - [ ] Part I reads without Part II and without unexplained terms.
 
 **Software architect**
 
-- [ ] The facts in section 12 name where they were checked (for code: against the base commit in the header).
+- [ ] The facts in section 13 name where they were checked (for code: against the base commit in the header).
+- [ ] Every scenario has a given, a when and a then with an observable result.
+- [ ] Where an existing architecture changes, the as-is and the to-be can be compared part by part.
 - [ ] I can state the design's central idea in one sentence, and the plan states it too.
 - [ ] Each design decision gives its reason, its trade-off and what was rejected.
 - [ ] Interfaces are exact enough to implement against; frozen ones name their consumers.
 - [ ] The migration impact answers: survives, changes, locks, rollback.
 - [ ] Each quality attribute that is triggered has a requirement with a number and a check.
-- [ ] Every project rule that applies appears in section 18, covered or excluded with a reason.
+- [ ] If the security trigger holds: the scoping level has a justification and a reviewer (or an open question
+      for the reviewer), and every security requirement names the features it applies to and its test case.
+- [ ] Every project rule that applies appears in section 19, covered or excluded with a reason.
 - [ ] Each phase names its files (or modules, for a system that does not exist yet) and how it is verified.
-- [ ] Every goal maps to at least one acceptance check; the end-to-end procedure can be followed as written.
+- [ ] Every goal, every scenario and every security requirement maps to at least one acceptance check; the
+      end-to-end procedure can be followed as written.
 - [ ] Existing code is reused where it exists; nothing is built twice.
 - [ ] A session that starts with only this file and the repository could execute it.
 
@@ -569,17 +718,18 @@ apply. Items that fail are reported to the approver with the plan; they do not b
 These apply to Claude when it drafts a plan from this template, and to any other agent.
 
 1. **Explore before writing.** Read the project's `CLAUDE.md`, `AGENTS.md`, `docs/plans/PROGRESS.md`, the
-   most recent plan, and the plans that touch the same area. Then read the code the change touches. Section 12 is written from what you
+   most recent plan, and the plans that touch the same area. Then read the code the change touches. Section 13 is written from what you
    read, with locations.
 2. **Ask, then record.** Put the questions that only the person can answer to the person: scope, priorities,
    dates, who approves, which option. Record each answer in section 4 with the date. Ask about owner and
    approver if you do not know them. Do not guess names. If the person cannot be asked, every such question
    goes to section 10, the affected fields read "not named (Qn)" or "not estimated", and the status stays
    `DRAFT`.
-3. **Do not invent.** No estimates, dates, costs, measurements or stakeholders that you were not given and
-   cannot derive. Write `not estimated: <what is missing>` or put the item in section 10.
+3. **Do not invent.** No estimates, dates, costs, measurements, stakeholders, user volumes, user stories or
+   scenarios that you were not given and cannot derive. Write `not estimated: <what is missing>` or put the
+   item in section 10. You may propose a security scoping level; you may not record it as reviewed.
 4. **Separate decided from proposed.** What the person decided goes to section 4. What you chose goes to
-   section 14. What you assume goes to section 5.
+   section 15. What you assume goes to section 5.
 5. **Choose the size and say so.** Then apply the conditions for the optional sections honestly. Do not keep
    empty sections, and do not drop a section whose condition holds.
 6. **Write Part I for a person who will not read Part II.**
@@ -590,7 +740,7 @@ These apply to Claude when it drafts a plan from this template, and to any other
    in plan mode.
 9. **During execution**, keep `PROGRESS.md` current after each phase, record deviations, and raise an
    amendment for anything that changes scope, dates or a decision. Do not edit approved text silently.
-10. **At close**, fill section 23 from what was measured, not from what was planned.
+10. **At close**, fill section 25 from what was measured, not from what was planned.
 
 ---
 
@@ -602,11 +752,11 @@ Each of these was found in the surveyed plans.
 |---|---|---|
 | Stale status | A plan still headed "DRAFT, not yet implemented" while the feature exists in code; a plan headed "planned, not started" above its own "Outcome" section | Change the status in the same commit as the event |
 | No status at all | 80 of 96 plans in one project | The header table is core |
-| Plan grows into a log | One plan reached 1,919 lines with more than 20 appended status sections; one progress file reached 4,924 lines | Plan for the contract, `PROGRESS.md` for the log, section 23 for the result |
+| Plan grows into a log | One plan reached 1,919 lines with more than 20 appended status sections; one progress file reached 4,924 lines | Plan for the contract, `PROGRESS.md` for the log, section 25 for the result |
 | Verification is a command list | "Run tests. Start dev server and observe logs." | An acceptance checklist tied to the goals |
 | Activity phases | "Analysis, implementation, testing" | Phases that each deliver something, with a gate |
-| File list instead of a plan | Sections "files to modify", "files to create" and little else; no non-goals, risks or open questions | Part I first; files go to section 19 |
-| Proposals mixed with decisions | "Recommendations, not yet discussed" beside confirmed decisions | Sections 4, 5 and 14 are separate |
+| File list instead of a plan | Sections "files to modify", "files to create" and little else; no non-goals, risks or open questions | Part I first; files go to section 20 |
+| Proposals mixed with decisions | "Recommendations, not yet discussed" beside confirmed decisions | Sections 4, 5 and 15 are separate |
 | No non-goals | Scope visible only through what is absent | Section 3 names them |
 | ID jargon without a glossary | Paragraphs made of record numbers and gate codes | Glossary; Part I in plain words |
 | No summary on a long plan | 600 to 750 lines with no overview | Section 1; split L plans |
@@ -624,6 +774,7 @@ Every aspect found in the survey, and where the template holds it.
 | Aspect | Section |
 |---|---|
 | Status, date, owner, approver, branch, related plans | Header |
+| Reviewers and review dates, links to tracker items and other documents, template version | Header |
 | Deliverable stated plainly, executive summary | 1 |
 | Context, problem, user request, current state | 2 |
 | Goals, success metrics, business value | 3 |
@@ -632,30 +783,42 @@ Every aspect found in the survey, and where the template holds it.
 | Assumptions | 5 |
 | Constraints, hard rules, environment, "what does not change", "never touched" | 5 |
 | Rules a presented result must obey | 5 |
-| Stakeholders, personas, roles, communication | 6, 11 |
+| Dependencies on other systems, teams and projects | 5 |
+| Impact areas | 5 |
+| Stakeholders, personas, roles, intended audience, communication | 6, 11 |
+| User characteristics: roles, devices, locations, volumes | 6 |
 | Phases, milestones, dependencies, order, parallel work, critical path | 7 |
-| Exit gates, exit criteria, "done when" per phase | 7, 19 |
+| Exit gates, exit criteria, "done when" per phase | 7, 20 |
 | Effort, sizing, budget, timeline, deadlines, cost, cut order | 8 |
 | Risks, early falsifiers, mitigations, fallbacks, retired risks | 9 |
-| Open questions, open points, human-only blockers | 10, 21 |
+| Open questions, open points, human-only blockers | 10, 22 |
 | Rollout, release, rollback, runbook, post-rollout watch | 11 |
-| Verified facts, provenance, gap analysis, findings from code reading | 12 |
-| Reuse map, copy map, existing utilities | 12 |
-| Architecture, diagrams, flow, module layout, page map | 13 |
-| Design decisions, trade-offs, alternatives, "deliberately not built" | 14 |
-| API, contracts, events, pin or interface specifications, frozen interfaces | 15 |
-| Data model, schema, storage, migration impact, grants | 16 |
-| Security, privacy, permissions, handling of model input | 17 |
-| Performance, latency, capacity, accessibility targets | 17 |
-| Observability, audit, metrics, health checks | 17 |
-| Compliance, safety, licensing | 17 |
-| Project-specific sweeps (type coverage, i18n, QA matrix, migration ritual) | 18 |
-| Steps, tasks, files to create and modify, critical files | 19 |
-| Test strategy, test levels, test-first rule | 20 |
-| Acceptance criteria, checklist, end-to-end verification, reproduction | 20 |
-| Working mode, model split, roles, reading order, resume notes | 21 |
-| Amendments, addenda, changes to a parent plan | 22 |
-| Outcome, final state, deviations, follow-ups, known issues, lessons | 23 |
+| Features, user stories, process flows, prototypes, tracker links | 12 |
+| Acceptance criteria per feature as given, when, then | 12, 21 |
+| Verified facts, provenance, gap analysis, findings from code reading | 13 |
+| Reuse map, copy map, existing utilities | 13 |
+| Architecture, diagrams, flow, module layout, page map | 14 |
+| As-is and to-be system, each with diagram and workflow | 14 |
+| Design decisions, trade-offs, alternatives, "deliberately not built" | 15 |
+| API, contracts, events, pin or interface specifications, frozen interfaces | 16 |
+| Data model, schema, storage, migration impact, grants | 17 |
+| Security, privacy, permissions, handling of model input | 18 |
+| Security scoping level, threat model, risk assessment, standard assessment | 18 |
+| Security requirements traced to features, criteria and test cases | 18, 21 |
+| Performance, latency, capacity, scalability | 18 |
+| Availability, reliability | 18 |
+| Usability, accessibility targets | 18 |
+| Observability, audit, metrics, health checks | 18 |
+| Maintainability, portability | 18 |
+| Compliance, safety, licensing | 18 |
+| Project-specific sweeps (type coverage, i18n, QA matrix, migration ritual) | 19 |
+| Steps, tasks, files to create and modify, critical files | 20 |
+| Test strategy, test levels, test-first rule | 21 |
+| Acceptance criteria, checklist, end-to-end verification, reproduction | 21 |
+| Working mode, model split, roles, reading order, resume notes | 22 |
+| Document change history before approval | 23 |
+| Amendments, addenda, changes to a parent plan | 24 |
+| Outcome, final state, deviations, follow-ups, known issues, lessons | 25 |
 | Progress log, status ledger, index of plans | `PROGRESS.md` (section 5 of this guide) |
 | Glossary, references, citations | Appendix |
 
